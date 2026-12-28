@@ -10,6 +10,7 @@ I debug GPU compiler passes, optimize quantized/speculative-decoding kernels, an
 
 | Status | Repository / Ref | Summary |
 |---|---|---|
+| Open PR | [`sgl-project/sglang#62534`](https://github.com/sgl-project/sglang/pull/62534) | Guarded `safe_next_a/b` and `safe_norm_a/b` in `sparse_gqa_prefill_sm120.cuh` to match Triton `#56346`, eliminating `NaN`s on empty/all-masked rows and leading all-`-1` blocks (`30/30` byte-exact vs. both Triton references, `0` extra regs / `0` spills on `sm_120a`/`sm_121a`). |
 | Open PR | [`flashinfer-ai/flashinfer#11441`](https://github.com/flashinfer-ai/flashinfer/pull/11441) | Sanitized `NaN` scores to `-inf` via branchless `fmaxf` in ragged `sm120_dsa_indexer` `exact_scores` to stop CUDA IMA/OOB writes on non-finite `k_scale`/`w` (fixes `#11429`; `152` pytest pass, `7/7` repros fixed, identical finite SHA-256 on GB10). |
 | Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Declined producer-less/consumer-less pipelines in `RoleBasedScheduler::FinalizePipeline()` (fixes `#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Fixed `int64 vs. int32` `TypeError` in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` election guards under `tl.config_index_bitwidth` + `tl.disable_shuffle_elect=True` across `sm_90`/`sm_90a`/`sm_100a`/`sm_120` (fixes `#5455`; GB10 CUDA 13.4 `max_abs_diff = 0.0`). |
