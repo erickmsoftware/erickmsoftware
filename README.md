@@ -10,6 +10,7 @@ I debug GPU compiler passes, optimize quantized/speculative-decoding kernels, an
 
 | Status | Repository / Ref | Summary |
 |---|---|---|
+| Open PR | [`tile-ai/tilelang#5482`](https://github.com/tile-ai/tilelang/pull/5482) | Declined producer-less/consumer-less pipelines in `RoleBasedScheduler::FinalizePipeline()` (fixes `#5460`; `46` auto_schedule + `79/79` materialize_ws pass; GB10 `max_abs_diff = 0.000010`). |
 | Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Fixed `int64 vs. int32` `TypeError` in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` election guards under `tl.config_index_bitwidth` + `tl.disable_shuffle_elect=True` across `sm_90`/`sm_90a`/`sm_100a`/`sm_120` (fixes `#5455`; GB10 CUDA 13.4 `max_abs_diff = 0.0`). |
 | Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Added `"memory"` clobbers to 16 of 17 barrier/fence inline `asm volatile` wrappers in `barrier.h` with two-phase `mbarrier` handoff regression tests (SM90+ gated; `5/5` passed on GB10). |
 | Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Isolated a 2-file (`+289/-13`) exact per-tile top-2 fix in the MXFP8 DSpark Markov draft head: **`+9.10%` median / `+9.80%` mean** 10-pt decode pct-sum (`0-ULP`, zero new flags). |
@@ -27,6 +28,12 @@ While optimizing DeepSeek-V4.1-Flash-1214 (`tp3-triangle`, 3× GB10 over Connect
 - Sizing the Engram host cache `262K → 1M` (`+0.40 GiB`/rank) on the same PCIe Gen4 NVMe nodes cut decode NVMe read wait by **`-80%`** (`~21.4 s → ~4.2 s`/node), reaching **`3,664.6` agg tok/s** (`10/10` points green)
 
 We archived the 5,200-line branch and opened the clean 2-file PR ([`#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529)) instead.
+
+---
+
+## Featured Lab Repository
+
+- **[`erickmsoftware/sm121-lab`](https://github.com/erickmsoftware/sm121-lab)** — Reproducible Blackwell `SM120`/`SM121` (GB10) STREAM, dense GEMM, CUDA Graph overhead, `/proc/diskstats` NVMe stall profiler, and `0-ULP` determinism harnesses with committed GB10 baseline JSON (`221.86 GiB/s` STREAM, `102.59 TFLOPS` BF16 GEMM, `3.89×` CUDA Graph launch speedup).
 
 ---
 
