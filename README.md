@@ -32,8 +32,9 @@ We archived the 5,200-line branch and opened the clean 2-file PR ([`#1529`](http
 
 ---
 
-## Featured Lab Repository
+## Featured Lab Repositories
 
+- **[`erickmsoftware/vllm-spark-tp`](https://github.com/erickmsoftware/vllm-spark-tp)** — Zero-copy `N`-node (`TP=2/3/4`) ConnectX-7 UMA RDMA collectives (including 1-hop dual-port `N=3` switchless triangle & `dlopen("libibverbs.so.1")` ABI shim) + non-power-of-two Flex-TP (`TP=3/5/6/7`) virtual head/MLP padding plugins for vLLM on Blackwell `GB10` (`SM121`). Verified on GB10 (`172` pytest pass, `mlx5` UMA MR probe `relaxed_ordering=true`, 32-replay CUDA Graph ring-wrap `0-ULP` rank invariance, `TP=3` Llama-3/Qwen3 Transformer layer equivalence).
 - **[`erickmsoftware/sm121-lab`](https://github.com/erickmsoftware/sm121-lab)** — Reproducible Blackwell `SM120`/`SM121` (GB10) STREAM, dense GEMM, CUDA Graph overhead, `/proc/diskstats` NVMe stall profiler, and `0-ULP` determinism harnesses with committed GB10 baseline JSON (`221.86 GiB/s` STREAM, `102.59 TFLOPS` BF16 GEMM, `3.89×` CUDA Graph launch speedup).
 
 ---
