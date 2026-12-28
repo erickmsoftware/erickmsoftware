@@ -1,0 +1,47 @@
+# Erick Murillo
+
+**Blackwell (`SM120`/`SM121`) TileLang & CUDA Kernel Engineer** · Multi-node ConnectX-7 RoCE Inference · 0-ULP Verification
+
+I debug GPU compiler passes, optimize quantized/speculative-decoding kernels, and publish unconfounded multi-node benchmarks on an in-house **4× NVIDIA GB10** testbed.
+
+---
+
+## Upstream Contributions
+
+| Status | Repository / Ref | Summary |
+|---|---|---|
+| Open PR | [`tile-ai/tilelang#5475`](https://github.com/tile-ai/tilelang/pull/5475) | Fixed `int64 vs. int32` `TypeError` in `LowerHopperIntrin`, `LowerSharedBarrier`, and `LowerSharedTmem` election guards under `tl.config_index_bitwidth` + `tl.disable_shuffle_elect=True` across `sm_90`/`sm_90a`/`sm_100a`/`sm_120` (fixes `#5455`; GB10 CUDA 13.4 `max_abs_diff = 0.0`). |
+| Open PR | [`tile-ai/tilelang#5369`](https://github.com/tile-ai/tilelang/pull/5369) | Added `"memory"` clobbers to 16 of 17 barrier/fence inline `asm volatile` wrappers in `barrier.h` with two-phase `mbarrier` handoff regression tests (SM90+ gated; `5/5` passed on GB10). |
+| Open PR | [`christopherowen/spark-ds41f#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529) | Isolated a 2-file (`+289/-13`) exact per-tile top-2 fix in the MXFP8 DSpark Markov draft head: **`+9.10%` median / `+9.80%` mean** 10-pt decode pct-sum (`0-ULP`, zero new flags). |
+| Merged Credit | `christopherowen/spark-ds41f` (`36c413a2c`) | Co-authored credit for `doctor --download` resilience (`#1430`) and TP3 16K prefill enablement (`#1452`). |
+| Issue / RCA | [`christopherowen/Sonar#2`](https://github.com/christopherowen/Sonar/issues/2) | Root-caused chunk-boundary false-positive batch-invariance failures from dual-reasoning SSE payloads (`sonar/matrix.py:526-544`). |
+
+---
+
+## Recent Engineering Receipt: Why the Boring Control Arm Wins
+
+While optimizing DeepSeek-V4.1-Flash-1214 (`tp3-triangle`, 3× GB10 over ConnectX-7 RoCE, `KV 4.91 GiB`, `dgx-spark-memory-saver 0.4.2`, `TinyERC4`), a full 5,200-line top-2 speculative tree stack looked like a clear win over an older baseline (`+4.01%` 8-pt sum). Running an unconfounded 4-arm control flipped the conclusion:
+
+- Full 5,200-line tree stack (`TREE=1`): `+6.29%` 10-pt pct-sum (`-3.19%` med vs. `TREE=0`)
+- Standalone 289-line MXFP8 per-tile top-2 fix (`TREE=0`): **`+9.10%` med / `+9.80%` mean** (`+9.40%` replicated) at `+3.3–3.7 µs/call`, `0-ULP`
+- Sizing the Engram host cache `262K → 1M` (`+0.40 GiB`/rank) on the same PCIe Gen4 NVMe nodes cut decode NVMe read wait by **`-80%`** (`~21.4 s → ~4.2 s`/node), reaching **`3,664.6` agg tok/s** (`10/10` points green)
+
+We archived the 5,200-line branch and opened the clean 2-file PR ([`#1529`](https://github.com/christopherowen/spark-ds41f/pull/1529)) instead.
+
+---
+
+## Hardware Testbed & Methodology
+
+- **Cluster:** 3× ASUS Ascent GX10 (`GB10` / `SM121`, switchless ConnectX-7 RoCE fabric, PCIe Gen4 NVMe)
+- **Build & Verification Node:** 4th dedicated `GB10` (`SM121`, CUDA 13.4) for isolated compiler builds & regression tests without disturbing serving runs
+- **Focus Areas:** TileLang/CUDA compiler passes, MXFP8/MXFP4 kernels, speculative decoding, NVMe KV/Engram offload, CUDA graph capture, switchless RoCE
+- **Standard:** Unconfounded A/B controls, raw benchmark logs, and `0-ULP` determinism verification before any performance claim
+
+---
+
+## Sponsorships & Inquiries
+
+GitHub Sponsors onboarding is currently underway (`FUNDING.yml` is already configured across `erickmsoftware` repositories and will activate automatically once published).
+
+- **Goal:** Open `SM120`/`SM121` testbed upgrade (3× PCIe Gen5 NVMe for reproducible 1M-context offload studies) + dedicated weekly upstream kernel PRs.
+- **Reach out** for team sponsorships, hardware loans, or fixed-scope 1–2 week `SM120`/`SM121` profiling & `0-ULP` kernel sprints via [**GitHub Discussions**](https://github.com/erickmsoftware/erickmsoftware/discussions).
