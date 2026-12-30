@@ -59,4 +59,4 @@ We archived the 5,200-line branch and opened the clean 2-file PR ([`#1529`](http
 GitHub Sponsors onboarding is currently underway (`FUNDING.yml` is already configured across `erickmsoftware` repositories and will activate automatically once published).
 
 - **Goal:** Open `SM120`/`SM121` testbed upgrade (3× PCIe Gen5 NVMe for reproducible 1M-context offload studies) + dedicated weekly upstream kernel PRs.
-- **Reach out** for team sponsorships, hardware loans, or fixed-scope 1–2 week `SM120`/`SM121` profiling & `0-ULP` kernel sprints via [**GitHub Discussions**](https://github.com/erickmsoftware/erickmsoftware/discussions).
+- **Reach out** for team sponsorships, hardware loans, or fixed-scope 1–2 week `SM120`/`SM121` profiling & `0-ULP` kernel sprints via [**GitHub Discussions**](https://github.com/erickmsoftware/erickmsoftware/discussions) or [**LinkedIn**](https://www.linkedin.com/in/erickmsoftware/).
