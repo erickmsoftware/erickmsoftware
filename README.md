@@ -57,7 +57,21 @@ We archived the 5,200-line branch and opened the clean 2-file PR ([`#1529`](http
 
 ---
 
-## Sponsorships & Inquiries
+## Consulting: Remote Inference Profiling & Optimization
+
+Remote, asynchronous work delivered through a private Git repository for teams serving their own models, especially with vLLM on `SM120`/`SM121` GPUs.
+
+| Service | Price | Deliverables |
+|---|---|---|
+| **Profiling audit** (1 model, 1 GPU; 3–5 days) | From **$900** | Profile and a ranked list of optimization opportunities |
+| **Optimization sprint** (1–2 weeks) | From **$2,700** for 1 week; from **$4,500** for 2 weeks | Fixes, before/after end-to-end benchmarks, correctness checks, raw logs and patches ready for upstream submission |
+| **Async support retainer** (up to 8 h/month) | From **$720/month** | Written answers, checks after software updates and small fixes to delivered changes |
+
+See the [full offer and terms](offer.md), or the case study [NVFP4 KV cache on NVIDIA GB10](https://github.com/erickmsoftware/sm121-lab/blob/main/case-studies/fp4-kv-gb10.md). To get in touch, use [**GitHub Discussions**](https://github.com/erickmsoftware/erickmsoftware/discussions) or [**LinkedIn**](https://www.linkedin.com/in/erickmsoftware/).
+
+---
+
+
 
 GitHub Sponsors onboarding is currently underway (`FUNDING.yml` is already configured across `erickmsoftware` repositories and will activate automatically once published).
 
